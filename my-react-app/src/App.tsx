@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import { useUser } from './context/UserContext'
 
 function StartupMessage() {
   return (
@@ -18,6 +19,7 @@ function StartupMessage() {
 
 function App() {
   const [count, setCount] = useState(0)
+  const {user, login, logout} = useUser();
 
   useEffect(()=>{
     console.log("first render")
@@ -42,6 +44,9 @@ function App() {
       <div className="card">
         <button onClick={() => setCount((count) => count + 1)}>
           count is {count}
+        </button>
+        <button>
+          Login
         </button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
